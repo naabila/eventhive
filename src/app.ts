@@ -9,6 +9,7 @@ import cookieParser from "cookie-parser";
 import { notFoundMiddleware } from "./middleware/notFound.middleware";
 import { globalErrorHandler } from "./middleware/error.middleware";
 import { authRouter } from "./modules/auth/auth.route";
+import { eventRouter } from "./modules/event/event.route";
 const app: Application = express();
 
 const corsOptions = {
@@ -23,7 +24,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Routes
 app.use("/api/v1/auth", authRouter);
-// app.use("/api/v1/auth", authRoute);
+app.use("/api/v1/event", eventRouter)
 // app.use("/api/v1/profiles", profileRoute);
 
 app.get("/", (req: Request, res: Response) => {
