@@ -8,6 +8,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { notFoundMiddleware } from "./middleware/notFound.middleware";
 import { globalErrorHandler } from "./middleware/error.middleware";
+import { authRouter } from "./modules/auth/auth.route";
 const app: Application = express();
 
 const corsOptions = {
@@ -20,7 +21,8 @@ app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({ extended: true }));
 
-// app.use("/api/v1/users", userRoute);
+// Routes
+app.use("/api/v1/auth", authRouter);
 // app.use("/api/v1/auth", authRoute);
 // app.use("/api/v1/profiles", profileRoute);
 
