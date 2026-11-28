@@ -6,7 +6,7 @@ export interface IErrorDetail {
 
 export class AppError extends Error {
   public statusCode: number;
-  public errors?: IErrorDetail[];
+  public errors: IErrorDetail[] | undefined;
 
   constructor(
     statusCode: number,

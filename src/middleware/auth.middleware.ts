@@ -1,6 +1,6 @@
 
-import { NextFunction, Request, Response } from "express";
-import jwt, { JwtPayload } from "jsonwebtoken";
+import jwt, { type JwtPayload } from "jsonwebtoken";
+import type { NextFunction, Request, Response } from "express";
 import { AppError } from "../utils/AppError";
 
 interface AuthPayload extends JwtPayload {

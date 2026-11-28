@@ -1,30 +1,30 @@
-import { NextFunction, Request, Response } from "express";
 
-class AppError extends Error{
-    public statusCode:number;
-    constructor(statusCode:number,message:string){
-        super(message)
-        this.statusCode=statusCode
-        
-    }
+import type { ErrorRequestHandler, NextFunction, Request, Response } from "express";
+import { AppError } from "../utils/AppError";
 
+export const globalErrorHandler: ErrorRequestHandler = (
+  err:any,
+  req:Request,
+  res:Response,
+  next:NextFunction,
+) => {
+  let statusCode = 500;
+  let message = "Internal Server Error";
+  let errors;
+
+  if (err instanceof AppError) {
+    statusCode = err.statusCode;
+    message = err.message;
+    errors = err.errors;
+  } else if (err?.code === "23505") {
+    // PostgreSQL unique_violation
+    statusCode = 409;
+    message = "Resource already exists";
+  }
+
+  res.status(statusCode).json({
+    success: false,
+    message,
+    ...(errors && { errors }),
+  });
 };
-
-const globalErrorHandler= async(err:any,req:Request,res:Response,next:NextFunction)=>{
-let statusCode=500
-let message=`Something went wrong ${err.message}`;
-
-if(err instanceof AppError){
-    statusCode=err.statusCode
-    message=err.message
-}
-
-res.status(statusCode).json({
-    success:false,
-    message:message,
-    err,
-
-})
-}
-
-export default globalErrorHandler;

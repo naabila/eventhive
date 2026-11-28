@@ -6,7 +6,8 @@ import express, {
 
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import globalErrorHandler from "./middleware/error.middleware";
+import { notFoundMiddleware } from "./middleware/notFound.middleware";
+import { globalErrorHandler } from "./middleware/error.middleware";
 const app: Application = express();
 
 const corsOptions = {
@@ -31,7 +32,10 @@ app.get("/", (req: Request, res: Response) => {
   });
 });
 
-// Global Error Handling Middleware
+// Unknown route handler
+app.use(notFoundMiddleware);
+
+// Global error handler
 app.use(globalErrorHandler);
 
 export default app;
