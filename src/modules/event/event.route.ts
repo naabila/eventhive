@@ -19,7 +19,7 @@ import { validateBody, validateParams, validateQuery } from "../../middleware/va
 
 const router = Router();
 
-// Create event - organizer only
+// Create event 
 router.post(
   "/",
   authMiddleware,
@@ -28,21 +28,21 @@ router.post(
   eventController.createEvent
 );
 
-// Get all events - public
+// Get all events 
 router.get(
   "/",
   validateQuery(eventQuerySchema),
   eventController.getAllEvents
 );
 
-// Get single event - public
+// Get single event 
 router.get(
   "/:id",
   validateParams(eventIdSchema),
   eventController.getSingleEvent
 );
 
-// Update event - organizer only
+// Update event 
 router.patch(
   "/:id",
   authMiddleware,
@@ -52,7 +52,7 @@ router.patch(
   eventController.updateEvent
 );
 
-// Delete event - organizer only
+// Delete event
 router.delete(
   "/:id",
   authMiddleware,
