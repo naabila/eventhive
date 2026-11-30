@@ -3,6 +3,7 @@ import { AppError } from "../../utils/AppError";
 import jwt, { type SignOptions } from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import type { LoginInput, SignupInput } from "./auth.validation";
+import config from "../../config/env";
 
 const SALT_ROUNDS=10;
 // Signup
@@ -74,14 +75,14 @@ export const login = async (payload: LoginInput) => {
     throw new AppError(401, "Invalid email or password");
   }
 
-  const secret = process.env.JWT_SECRET;
+  const secret = config.jwt_secret;
 
   if (!secret) {
     throw new Error("JWT_SECRET is not configured");
   }
 
   const expiresIn = (
-    process.env.JWT_EXPIRES_IN || "7d"
+    config.jwt_expiration || "7d"
   ) as NonNullable<SignOptions["expiresIn"]>;
 
   // Assignment requires exactly id and role in the JWT payload
