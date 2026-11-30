@@ -15,8 +15,8 @@ The application uses JWT authentication, role-based authorization, Zod validatio
 
 ## Links
 
-- **Live API:** [Add your deployed API URL]
-- **GitHub Repository:** [Add your repository URL]
+- **Live API:** https://event-hive-psi-flax.vercel.app
+- **GitHub Repository:** https://github.com/naabila/eventhive
 - **Interview Video:** [Add your Google Drive or unlisted YouTube link]
 
 ## Technology Stack
@@ -113,7 +113,7 @@ Make sure you have installed:
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git https://github.com/naabila/eventhive.git
 ```
 
 ```bash
@@ -133,7 +133,7 @@ Create a `.env` file in the project root.
 Use the following example:
 
 ```env
-PORT=5000
+PORT=3000
 
 DATABASE_URL=your_postgresql_connection_string
 
@@ -161,7 +161,7 @@ If your project uses a different script, use the corresponding command from `pac
 The API will be available at:
 
 ```text
-http://localhost:5000
+http://localhost:3000
 ```
 
 If database table initialization is configured in your server startup, the required tables and constraints will be initialized when the application starts.
@@ -271,7 +271,7 @@ A valid token without the required permission returns `403 Forbidden`.
 Local development:
 
 ```text
-http://localhost:5000/api/v1
+http://localhost:3000/api/v1
 ```
 
 Replace the local URL with your deployed API URL when using the live application.
@@ -925,9 +925,9 @@ Recommended test scenarios:
 
 ## Author
 
-**[Your Name]**
+**Nabila Islam**
 
-GitHub: [Your GitHub Profile URL]
+GitHub: https://github.com/naabila
 
 ---
 
