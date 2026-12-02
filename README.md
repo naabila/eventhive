@@ -17,7 +17,8 @@ The application uses JWT authentication, role-based authorization, Zod validatio
 
 - **Live API:** https://event-hive-psi-flax.vercel.app
 - **GitHub Repository:** https://github.com/naabila/eventhive
-- **Interview Video:** [Add your Google Drive or unlisted YouTube link]
+- **Interview Video:** https://drive.google.com/file/d/1DU61GisUk-e5fKza2aIw9L3aJw-9uHt0/view?usp=sharing
+                        https://drive.google.com/file/d/1uAeOjqQf6yM_Lg-jm2Bz4GmmYOZ_J_Gd/view?usp=sharing
 
 ## Technology Stack
 
